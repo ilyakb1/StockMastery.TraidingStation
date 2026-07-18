@@ -1,8 +1,8 @@
-# NotifyStation — Self-Hosted Push Notification Service
+# Klaxon — Self-Hosted Push Notification Service
 
 **Specification & Implementation Plan**
 
-> **Working name:** *NotifyStation* (server + Android app + web console). Placeholder — rename freely.
+> **Name:** *Klaxon* (server + Android app + web console).
 > **Status:** Draft spec, approved for build.
 > **Repo:** `ilyakb1/StockMastery.TraidingStation` · branch `claude/pushover-notification-service-6mvoej`
 
@@ -84,11 +84,11 @@ Android app (Kotlin)                        Web console (React SPA)
 ```
 
 **Clean/onion layering (mirrors repo convention):**
-- `NotifyStation.Domain` — entities, enums, value objects
-- `NotifyStation.Contracts` — interfaces & DTOs
-- `NotifyStation.Application` — aggregation, delivery orchestration, services, validators (FluentValidation)
-- `NotifyStation.Infrastructure` — EF Core (PostgreSQL via Npgsql), FCM client, Web Push, attachment storage, repositories
-- `NotifyStation.Api` — controllers, SignalR hub, auth middleware, Swagger
+- `Klaxon.Domain` — entities, enums, value objects
+- `Klaxon.Contracts` — interfaces & DTOs
+- `Klaxon.Application` — aggregation, delivery orchestration, services, validators (FluentValidation)
+- `Klaxon.Infrastructure` — EF Core (PostgreSQL via Npgsql), FCM client, Web Push, attachment storage, repositories
+- `Klaxon.Api` — controllers, SignalR hub, auth middleware, Swagger
 
 ---
 
@@ -245,18 +245,18 @@ OpenAPI/Swagger at `/swagger`.
 ## 15. Repository Layout
 
 ```
-/push-service/                         # this directory
-  NotifyStation.sln
+/klaxon/                               # this directory
+  Klaxon.sln
   src/
-    Core/NotifyStation.Domain/
-    Core/NotifyStation.Contracts/
-    Application/NotifyStation.Application/
-    Infrastructure/NotifyStation.Infrastructure/
-    Presentation/NotifyStation.Api/
+    Core/Klaxon.Domain/
+    Core/Klaxon.Contracts/
+    Application/Klaxon.Application/
+    Infrastructure/Klaxon.Infrastructure/
+    Presentation/Klaxon.Api/
   web/                                 # React + TS console
   android/                             # Kotlin app (Gradle)
   deploy/docker-compose.yml, Dockerfile, .env.example
-  tests/NotifyStation.UnitTests/, NotifyStation.IntegrationTests/
+  tests/Klaxon.UnitTests/, Klaxon.IntegrationTests/
   README.md
   SPEC.md                              # this file
 ```
@@ -287,4 +287,4 @@ OpenAPI/Swagger at `/swagger`.
 - **FCM requires Firebase** (external Google dependency) — slight tension with "fully self-hosted," accepted per delivery choice. WebSocket fallback can be added later.
 - **E2E vs. server features** — scoped as opt-in (§2/§12).
 - **Attachment size limits** — default 2.5 MB/file (Pushover-like), 20 MB/window; tune to taste.
-- **Product name** — "NotifyStation" is a placeholder; Android app name TBD.
+- **Android app display name** — "Klaxon"; final launcher label/icon TBD.

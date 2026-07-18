@@ -1,4 +1,4 @@
-# NotifyStation (working name)
+# Klaxon
 
 Self-hosted, Pushover-like push notification service — **server + Android app + web console** — designed to run in Docker on Hostinger alongside the roster app.
 
